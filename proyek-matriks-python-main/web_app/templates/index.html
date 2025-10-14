@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Matrix Regression Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🔢 Matrix Regression Web</h1>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit">Upload Dataset</button>
+    </form>
+
+    <br>
+
+    <a href="/download"><button>Download Hasil Prediksi (CSV)</button></a>
+
+    <hr>
+
+    <h2>Visualisasi Hasil:</h2>
+    {% if plots %}
+        {% for plot in plots %}
+            {% if plot.endswith(".html") %}
+                <iframe src="{{ url_for('static', filename='../visualisasi/outputs/plots/' + plot) }}"
+                        width="800" height="400"></iframe>
+            {% else %}
+                <img src="{{ url_for('static', filename='../visualisasi/outputs/plots/' + plot) }}" width="800">
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>Belum ada hasil visualisasi.</p>
+    {% endif %}
+</body>
+</html>

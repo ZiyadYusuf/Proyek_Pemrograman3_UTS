@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Visualisasi Regresi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Hasil Analisis dan Visualisasi Regresi</h1>
+
+        <section class="section">
+            <h2>📊 Heatmap Korelasi</h2>
+            {% if 'regression_heatmap.png' in plots %}
+                <img src="{{ url_for('static', filename='plots/regression_heatmap.png') }}" alt="Heatmap Korelasi" class="plot-img">
+            {% else %}
+                <p class="missing">⚠️ Heatmap tidak ditemukan.</p>
+            {% endif %}
+        </section>
+
+        <section class="section">
+            <h2>📈 Plot Regresi</h2>
+            {% for plot in plots %}
+                {% if 'regression' in plot and plot.endswith('.png') and plot != 'regression_heatmap.png' %}
+                    <img src="{{ url_for('static', filename='plots/' + plot) }}" alt="{{ plot }}" class="plot-img">
+                {% endif %}
+            {% endfor %}
+        </section>
+
+        <section class="section">
+            <h2>🌐 Visualisasi Interaktif</h2>
+            {% for plot in plots %}
+                {% if plot.endswith('.html') %}
+                    <a href="{{ url_for('static', filename='plots/' + plot) }}" target="_blank" class="btn">🔗 Buka {{ plot }}</a>
+                {% endif %}
+            {% endfor %}
+        </section>
+
+        <section class="section">
+            <h2>📥 Unduh Data Prediksi</h2>
+            {% if 'data_prediksi.csv' in plots %}
+                <a href="{{ url_for('static', filename='plots/data_prediksi.csv') }}" download class="btn">⬇ Download CSV Prediksi</a>
+            {% else %}
+                <p class="missing">⚠️ File prediksi tidak ditemukan.</p>
+            {% endif %}
+        </section>
+
+        <a href="{{ url_for('index') }}" class="btn back">⬅ Kembali ke Beranda</a>
+    </div>
+</body>
+</html>
